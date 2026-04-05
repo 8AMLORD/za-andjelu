@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Za tebe ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: black;
+  font-family: Arial;
+  color: white;
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+.message {
+  font-size: 22px;
+  margin-top: 20px;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 5s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before { top: -10px; }
+.heart::after { left: -10px; }
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(45deg); }
+  to { transform: translateY(-10vh) rotate(45deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+  <h1 id="mainText">Klikni ❤️</h1>
+  <div id="msg"></div>
+</div>
+
+<!-- MUZIKA -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/0lq40gJpaO8?autoplay=1&loop=1&playlist"
+allow="autoplay"></iframe>
+
+<script>
+const messages = [
+  "imas niche music taste ❤️",
+  "imas prelep osmeh ❤️",
+  "najlepša si ❤️",
+  "stv si goated al ono fr❤️",
+  "ovo je bilo tesko jebanje da napravim nadam se da ti se svidja❤️",
+  "klikni opet..."
+];
+
+let i = 0;
+
+document.body.onclick = () => {
+  document.getElementById("mainText").style.display = "none";
+  document.getElementById("msg").innerText = messages[i % messages.length];
+  i++;
+
+  for (let j = 0; j < 8; j++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+  }
+};
+</script>
+
+</body>
+</html>
